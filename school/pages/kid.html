@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- 🔒 private page: never in search engines, and clicking a link out never sends this address -->
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Today's activities</title>
+<style>
+  /* 🎨 Big type, lots of air, strong contrast, nothing that moves.
+     The font is whatever clear font the device already has; nothing is fetched from anywhere.
+     (If "Atkinson Hyperlegible" is installed on the device, it gets used.) */
+  :root { --ink:#22183a; --soft:#574a7c; --teal:#0f766e; --teal-bg:#e6f7f4; --purple:#6d28d9;
+          --purple-bg:#f3edff; --card:#ffffff; --bg:#f7f3fc; --line:#cfc3e6; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+         font-family:'Atkinson Hyperlegible', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+         font-size:21px; line-height:1.55; }
+  main { max-width:760px; margin:0 auto; padding:28px 18px 120px; }
+  h1 { font-size:2.1rem; margin:.1em 0 .1em; }
+  .sub { color:var(--soft); margin:0 0 1.6em; }
+  h2 { font-size:1.35rem; color:var(--purple); margin:2.2em 0 .6em; }
+  h3.topic { display:inline-block; background:var(--purple-bg); color:var(--purple); font-weight:700;
+           border-radius:999px; padding:4px 14px; font-size:.9rem; margin:0 0 12px; }
+  .card { background:var(--card); border:2px solid var(--line); border-radius:22px;
+          padding:22px 20px; margin:0 0 26px; }
+  .card.done { border-color:var(--teal); border-width:3px; }
+  .prompt { font-size:1.15rem; white-space:pre-wrap; margin:0 0 16px; }
+  label { display:block; font-weight:700; margin:14px 0 6px; }
+  textarea, input[type=text] { width:100%; font:inherit; color:inherit; padding:14px; border-radius:14px;
+           border:2px solid #8b7bb0; background:#fff; }
+  textarea { min-height:7em; resize:vertical; }
+  textarea.code { font-family:ui-monospace, Consolas, monospace; font-size:.95rem; min-height:9em; }
+  input.number { max-width:12em; font-size:1.3rem; }
+  .row { display:flex; flex-wrap:wrap; gap:12px; margin-top:16px; align-items:center; }
+  button, .filebtn { font:inherit; font-weight:700; border:2px solid transparent; border-radius:16px;
+           padding:14px 22px; cursor:pointer; min-height:56px; }
+  .send { background:var(--purple); color:#fff; }
+  .alt { background:var(--teal-bg); color:#0b5d57; border-color:var(--teal); }
+  .rec { background:#fee2e2; color:#7f1d1d; border-color:#7f1d1d; }
+  button:disabled { opacity:.6; cursor:default; }
+  /* ⌨️ a thick ring shows where the keyboard is, on everything you can press or type in */
+  button:focus-visible, textarea:focus-visible, input:focus-visible, summary:focus-visible,
+  .filebtn:focus-within { outline:4px solid #7c3aed; outline-offset:3px; }
+  /* the real file picker stays reachable by keyboard and screen reader; it is only hidden from view */
+  .filebtn { display:inline-flex; align-items:center; position:relative; margin:0; }
+  .filebtn input { position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer; }
+  .note { color:var(--soft); font-size:.95rem; }
+  .ok { color:#0b5d57; font-weight:700; }
+  .err { color:#9f1239; font-weight:700; }
+  .media img { max-width:100%; max-height:360px; border-radius:14px; display:block; margin:10px 0; }
+  .media audio, .listen audio { width:100%; margin:8px 0; }
+  .media a { display:inline-block; min-height:44px; padding:8px 0; color:var(--purple); font-weight:700; }
+  .listen { border:2px dashed var(--teal); border-radius:16px; padding:12px 16px; margin-top:14px; }
+  .badge { float:right; font-size:1rem; font-weight:700; color:#0b5d57; }
+  .ideas { border-color:#a78bfa; background:#fbf9ff; margin-top:48px; }
+  .ideas h2 { margin-top:0; }
+  .idea-head { font-weight:700; margin:18px 0 6px; }
+  .idea-list { margin:0; padding-left:1.2em; }
+  .idea-list li { margin:4px 0; }
+  .trade { margin-top:18px; border-top:2px dashed var(--line); padding-top:12px; }
+  .trade summary { cursor:pointer; color:var(--soft); font-weight:700; min-height:44px; padding:8px 0; }
+  .trade .pick { display:flex; align-items:center; gap:10px; font-weight:400; margin:8px 0; min-height:44px; }
+  .trade .pick input { width:26px; height:26px; }
+  .trade textarea { min-height:4em; }
+  .topbar { display:flex; justify-content:flex-end; margin:0 0 6px; }
+  .topbar button { min-height:44px; padding:8px 16px; font-size:1rem; }
+  .vote { margin-top:18px; border:0; padding:0; }
+  .vote legend { font-weight:700; margin:0 0 8px; padding:0; }
+  .vote button { display:block; width:100%; text-align:left; background:#fff; color:var(--ink); font-weight:400;
+           border:2px solid #8b7bb0; border-radius:14px; padding:12px 16px; margin:8px 0; min-height:48px; }
+  .vote button[aria-pressed="true"] { border-color:var(--purple); border-width:3px; background:var(--purple-bg); font-weight:700; }
+  .also { background:var(--teal-bg); border:2px solid var(--teal); border-radius:18px; padding:14px 18px; margin:0 0 26px; }
+  .also b { color:#0b5d57; }
+  .also ul { margin:6px 0 0; padding-left:1.2em; }
+  .empty { background:var(--card); border-radius:22px; padding:30px 22px; text-align:center; font-size:1.2rem; }
+  /* 🧘 nothing on this page moves, for anyone */
+  * { transition:none !important; animation:none !important; scroll-behavior:auto !important; }
+</style>
+</head>
+<body>
+<main id="app">
+  <p class="note">Loading…</p>
+  <noscript><p>This page needs JavaScript turned on to show today's activities.</p></noscript>
+</main>
+
+<script>
+// 🏫 The child's page. It shows today's activities and sends answers to the parent.
+// 🚦 No AI talks here, ever. Nothing on this page reaches any website except the family's own.
+// The long random part of the address is the key (there is no login).
+const TOKEN = location.pathname.split('/').filter(Boolean)[1];
+const API = `/school/${TOKEN}`;
+const app = document.getElementById('app');
+let PARENT = 'Your grown-up';   // what this child calls their parent; the server sends it
+let MAX_MB = 25;
+
+// small helper: make an element with text (never innerHTML for anything a person typed)
+function el(tag, attrs = {}, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === 'class') e.className = v; else if (k === 'text') e.textContent = v;
+    else e.setAttribute(k, v);
+  }
+  for (const k of kids) if (k) e.append(k);
+  return e;
+}
+
+// 💾 drafts live on this device until Send, so a closed tab never loses an answer
+const draftKey = (date, id, part) => `school:${TOKEN.slice(0, 8)}:${date}:${id}:${part}`;
+
+async function load() {
+  let data;
+  try {
+    const r = await fetch(`${API}/today`, { cache: 'no-store' });
+    if (!r.ok) throw new Error(r.status);
+    data = await r.json();
+  } catch (e) {
+    const again = el('button', { class: 'alt', type: 'button', text: '🔄 Try again' });
+    again.addEventListener('click', () => { again.disabled = true; load(); });
+    app.replaceChildren(el('div', { class: 'empty', role: 'alert', text: "Hmm, the page couldn't load. Try again in a minute." }),
+                        el('div', { class: 'row' }, again));
+    return;
+  }
+  PARENT = data.parent || PARENT;
+  MAX_MB = data.max_upload_mb || MAX_MB;
+  app.replaceChildren();
+  // 🔄 Refresh fetches the day again. Anything typed but not sent is safe: drafts are saved on
+  //    this device as you type, and come straight back.
+  const refresh = el('button', { class: 'alt', type: 'button', text: '🔄 Refresh' });
+  refresh.addEventListener('click', () => { refresh.disabled = true; refresh.textContent = 'Refreshing…'; load(); });
+  app.append(el('div', { class: 'topbar' }, refresh));
+  app.append(el('h1', { text: `Hi ${data.name}! 🌱` }));
+  app.append(el('p', { class: 'sub', text: `${data.today.label}. Take your time. ${PARENT} will read your answers.` }));
+
+  // 📅 What else is on today, so the day's plan is in one place.
+  if (data.today.also_today && data.today.also_today.length) {
+    const also = el('div', { class: 'also' }, el('b', { text: '📅 Also today' }));
+    const list = el('ul');
+    data.today.also_today.forEach((line) => list.append(el('li', { text: line })));
+    also.append(list);
+    app.append(also);
+  }
+  if (!data.today.activities.length) {
+    app.append(el('div', { class: 'empty', text: 'Nothing new here yet today. ☀️' }));
+  }
+  data.today.activities.forEach((q, i) => app.append(card(q, data.today.date, i + 1, data.can, data.today.spares)));
+
+  // 🌙 A day that wasn't finished just rolls. No count, no "late", no pile.
+  if (data.earlier && data.earlier.activities.length) {
+    app.append(el('h2', { text: `Still open from ${data.earlier.label}` }));
+    app.append(el('p', { class: 'note', text: 'These are here whenever you feel like it.' }));
+    data.earlier.activities.forEach((q, i) => app.append(card(q, data.earlier.date, i + 1, data.can, 0)));
+  }
+  app.append(ideasBox(data.ideas || []));
+}
+
+// 💡 "What would you like to learn about next?" Always here, not tied to a day. As many as they like.
+//    Their last few ideas show underneath, so it never feels like shouting into the void.
+function ideasBox(ideas) {
+  const box = el('section', { class: 'card ideas', 'aria-labelledby': 'ideas-h' });
+  box.append(el('h2', { id: 'ideas-h', text: '💡 What would you like to learn about next?' }));
+  box.append(el('p', { class: 'note', id: 'ideas-note', text: `Anything at all. ${PARENT} reads these, and new activities get built around them.` }));
+  const input = el('textarea', { id: 'idea-box', 'aria-labelledby': 'ideas-h', 'aria-describedby': 'ideas-note' });
+  input.style.minHeight = '4.5em';
+  input.value = localStorage.getItem(draftKey('ideas', 'next', 't')) || '';
+  input.addEventListener('input', () => localStorage.setItem(draftKey('ideas', 'next', 't'), input.value));
+  const status = el('p', { class: 'note', role: 'status' });
+  const list = el('ul', { class: 'idea-list' });
+  const show = (text, label) => list.prepend(el('li', {}, el('span', { text }), el('small', { class: 'note', text: ` (${label})` })));
+  [...ideas].reverse().forEach((i) => show(i.text, i.label));
+  const heading = el('p', { class: 'idea-head', text: 'Your ideas so far:' });
+  if (!ideas.length) heading.hidden = true;
+  const btn = el('button', { class: 'send', type: 'button', text: 'Send my idea' });
+  btn.addEventListener('click', async () => {
+    const text = input.value.trim();
+    if (!text) { status.className = 'err'; status.textContent = 'Type an idea first.'; return; }
+    btn.disabled = true; status.className = 'note'; status.textContent = 'Sending…';
+    try {
+      const r = await fetch(`${API}/idea`, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+                                            body: JSON.stringify({ text }) });
+      if (!r.ok) throw new Error(r.status);
+      localStorage.removeItem(draftKey('ideas', 'next', 't'));
+      input.value = ''; heading.hidden = false; show(text, 'just now');
+      status.className = 'ok'; status.textContent = `Got it! ${PARENT} will see it. 💜 Send as many as you want.`;
+    } catch (e) { status.className = 'err'; status.textContent = "That didn't send. Your idea is still here. Try again?"; }
+    btn.disabled = false;
+  });
+  box.append(input, el('div', { class: 'row' }, btn), status, heading, list);
+  return box;
+}
+
+// 🧭 The topic vote: where should this topic go next? Three choices, all optional, no reason asked.
+//    A tap is saved straight away; tapping the same one again takes it back.
+const VOTE_WORDS = [['deeper', "🔍 I like this. Let's go deeper tomorrow."],
+                    ['done', "👍 I liked this, but I'm done with it."],
+                    ['moveon', "👎 Not for me. Let's move on."]];
+function voteBox(q, date) {
+  const box = el('fieldset', { class: 'vote' });
+  box.append(el('legend', { text: 'What next for this topic? (You can skip this.)' }));
+  const status = el('p', { class: 'note', role: 'status' });
+  let current = q.vote || '';
+  const buttons = VOTE_WORDS.map(([value, words]) => {
+    const b = el('button', { type: 'button', text: words, 'aria-pressed': String(current === value) });
+    b.addEventListener('click', async () => {
+      const next = current === value ? '' : value;
+      try {
+        const r = await fetch(`${API}/vote`, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+                                               body: JSON.stringify({ date, id: q.id, vote: next }) });
+        if (!r.ok) throw new Error(r.status);
+        current = next;
+        buttons.forEach((x, i) => x.setAttribute('aria-pressed', String(VOTE_WORDS[i][0] === current)));
+        status.className = 'ok'; status.textContent = current ? `Got it. ${PARENT} will see this. 💜` : 'Okay, taken back.';
+      } catch (e) { status.className = 'err'; status.textContent = "That didn't save. Try again?"; }
+    });
+    return b;
+  });
+  box.append(...buttons, status);
+  return box;
+}
+
+// 🎲 "Trade this one." A spare activity written ahead of time steps in, right away, and the reason
+//    goes to the parent. No AI is asked anything. If no spare is left, the parent still hears why.
+function tradeBox(q, date, spares) {
+  const box = el('details', { class: 'trade' });
+  box.append(el('summary', { text: '🎲 Trade this one for a different one' }));
+  box.append(el('p', { class: 'note', text: spares > 0
+    ? `You can swap this for a spare one. ${PARENT} will see that you traded it, and why.`
+    : `There is no spare left today, but you can still tell ${PARENT} about this one.` }));
+  const name = `why-${date}-${q.id}`;
+  const hard = el('input', { type: 'radio', name, value: 'hard', id: `${name}-hard` });
+  const dislike = el('input', { type: 'radio', name, value: 'dislike', id: `${name}-dislike` });
+  const picks = el('fieldset', { style: 'border:0;padding:0;margin:0' }, el('legend', { class: 'note', text: 'Pick one:' }));
+  picks.append(el('label', { class: 'pick', for: hard.id }, hard, el('span', { text: 'This one is hard' })));
+  picks.append(el('label', { class: 'pick', for: dislike.id }, dislike, el('span', { text: "I don't like it" })));
+  box.append(picks);
+  const note = el('textarea', { id: `${name}-note` });
+  box.append(el('label', { for: note.id, text: 'Want to say why? (You can skip this.)' }), note);
+  const status = el('p', { class: 'note', role: 'status' });
+  const btn = el('button', { class: 'alt', type: 'button', text: spares > 0 ? '🎲 Trade it' : `Tell ${PARENT}` });
+  btn.addEventListener('click', async () => {
+    const why = hard.checked ? 'hard' : dislike.checked ? 'dislike' : '';
+    if (!why) { status.className = 'err'; status.textContent = 'Pick one of the two first.'; return; }
+    btn.disabled = true; status.className = 'note'; status.textContent = 'Sending…';
+    try {
+      const r = await fetch(`${API}/swap`, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+                                             body: JSON.stringify({ date, id: q.id, why, note: note.value }) });
+      if (r.status === 409) { status.className = 'err'; status.textContent = 'This one already has an answer, so it stays.'; btn.disabled = false; return; }
+      if (!r.ok) throw new Error(r.status);
+      const out = await r.json();
+      if (out.swapped) { await load(); return; }   // the new activity is on the page now
+      status.className = 'ok'; status.textContent = `${PARENT} will see this. 💜 There was no spare left today.`;
+    } catch (e) { status.className = 'err'; status.textContent = "That didn't send. Try again?"; }
+    btn.disabled = false;
+  });
+  box.append(el('div', { class: 'row' }, btn), status);
+  return box;
+}
+
+function card(q, date, n, can, spares) {
+  const headId = `h-${date}-${q.id}`;
+  const box = el('section', { class: 'card' + (q.done ? ' done' : ''), 'aria-labelledby': headId });
+  // "Sent" is said in words as well as shown with a mark and a thicker border: never by colour alone
+  const badge = el('span', { class: 'badge', text: q.done ? '✅ Sent' : '' });
+  box.append(badge, el('h3', { class: 'topic', id: headId, text: `${n} · ${q.topic}` }), el('p', { class: 'prompt', text: q.prompt }));
+
+  const status = el('p', { class: 'note', role: 'status' });
+  const markDone = (msg) => {
+    box.classList.add('done'); badge.textContent = '✅ Sent';
+    status.className = 'ok'; status.textContent = msg;
+  };
+  const oops = (msg) => { status.className = 'err'; status.textContent = msg; };
+
+  // ✏️ the typing boxes, shaped by the kind of activity
+  const a = q.answer || { text: '', number: '' };
+  let numberBox = null;
+  if (q.kind === 'number') {
+    numberBox = el('input', { type: 'text', inputmode: 'decimal', class: 'number', id: `n-${date}-${q.id}`, autocomplete: 'off' });
+    numberBox.value = localStorage.getItem(draftKey(date, q.id, 'n')) ?? a.number;
+    numberBox.addEventListener('input', () => localStorage.setItem(draftKey(date, q.id, 'n'), numberBox.value));
+    box.append(el('label', { for: numberBox.id, text: 'Your answer' }), numberBox);
+  }
+  const textBox = el('textarea', { id: `t-${date}-${q.id}`, class: q.kind === 'code' ? 'code' : '',
+                                   spellcheck: q.kind === 'code' ? 'false' : 'true' });
+  textBox.value = localStorage.getItem(draftKey(date, q.id, 't')) ?? a.text;
+  textBox.addEventListener('input', () => localStorage.setItem(draftKey(date, q.id, 't'), textBox.value));
+  const textLabel = q.kind === 'number' ? 'How did you get it? (any way counts)'
+                  : q.kind === 'code' ? 'Your code (or explain it in words)' : 'Your answer';
+  box.append(el('label', { for: textBox.id, text: textLabel }), textBox);
+
+  const media = el('div', { class: 'media' });
+  for (const f of q.files) media.append(mediaView(f));
+
+  const sendBtn = el('button', { class: 'send', type: 'button', text: q.answer ? 'Send my changes' : `Send to ${PARENT}` });
+  sendBtn.addEventListener('click', async () => {
+    const text = textBox.value, number = numberBox ? numberBox.value : '';
+    if (!text.trim() && !number.trim()) { oops('Write something first, or use one of the other buttons.'); return; }
+    sendBtn.disabled = true; status.className = 'note'; status.textContent = 'Sending…';
+    try {
+      const r = await fetch(`${API}/answer`, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+                                               body: JSON.stringify({ date, id: q.id, text, number }) });
+      if (!r.ok) throw new Error(r.status);
+      localStorage.removeItem(draftKey(date, q.id, 't')); localStorage.removeItem(draftKey(date, q.id, 'n'));
+      sendBtn.textContent = 'Send my changes';
+      markDone(`Sent! ${PARENT} will read this. 💜`);
+    } catch (e) { oops("That didn't send. Your words are still here. Try again?"); }
+    sendBtn.disabled = false;
+  });
+  const row = el('div', { class: 'row' }, sendBtn);
+  const listen = el('div');   // where a new recording waits to be heard before it is sent
+
+  // 🎤 say it instead
+  if (can.voice || q.kind === 'voice_ok') row.append(voiceButton(date, q, media, listen, markDone, oops, status));
+  // 📷 show it instead
+  if (can.photo || q.kind === 'photo_ok') row.append(fileButton(date, q, media, markDone, oops, status));
+
+  box.append(row, status, listen, media);
+  box.append(voteBox(q, date));   // 🧭 always there, answered or not
+  if (q.done) { status.className = 'ok'; status.textContent = 'Sent. You can change it any time.'; }
+  else box.append(tradeBox(q, date, spares || 0));   // 🎲 only on activities with no answer yet
+  return box;
+}
+
+function mediaView(f) {
+  if (f.what === 'photo') return el('img', { src: f.url, alt: 'a picture you sent' });
+  if (f.what === 'file') return el('a', { href: f.url, text: '📎 A PDF you sent (opens as a download)' });
+  // 🔇 never plays by itself: preload "none" and no autoplay
+  return el('audio', { controls: '', src: f.url, preload: 'none', 'aria-label': 'a voice note you sent' });
+}
+
+async function upload(date, q, what, blob) {
+  // The browser's own idea of the file type is sent along but the server does not believe it:
+  // it looks at the file itself. No file name is sent at all.
+  const r = await fetch(`${API}/upload?date=${date}&id=${encodeURIComponent(q.id)}&what=${what}`,
+                        { method: 'POST', headers: { 'Content-Type': 'application/octet-stream' }, body: blob });
+  const out = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(out.error || 'That did not send.');
+  return out;
+}
+
+// 🎤 RECORD MY ANSWER. Private by design: the recording is made by the browser itself
+//    (MediaRecorder), stays on this device until the child presses Send, and then goes only to
+//    the family's own server, like a photo does. It is NOT speech recognition: nothing is turned
+//    into text, and no voice is sent to any company. There is no clock on screen and no countdown.
+function voiceButton(date, q, media, listen, markDone, oops, status) {
+  const wrap = el('span');
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder) {
+    // Browsers only allow the microphone on https:// pages (or on the same computer the site runs on).
+    wrap.append(el('span', { class: 'note', text: '(Recording isn’t available here. Typing works!)' }));
+    return wrap;
+  }
+  const START = '🎤 Record my answer';
+  const btn = el('button', { class: 'alt', type: 'button', text: START, 'aria-pressed': 'false' });
+  let rec = null, chunks = [];
+  btn.addEventListener('click', async () => {
+    if (rec && rec.state === 'recording') { rec.stop(); return; }
+    let stream;
+    try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); }
+    catch (e) { oops('The microphone didn’t turn on. Typing works too!'); return; }
+    try {
+      chunks = [];
+      rec = new MediaRecorder(stream);
+      rec.ondataavailable = (e) => e.data.size && chunks.push(e.data);
+      rec.onstop = () => {
+        stream.getTracks().forEach((t) => t.stop());   // the microphone is off again
+        btn.className = 'alt'; btn.textContent = START; btn.setAttribute('aria-pressed', 'false');
+        const blob = new Blob(chunks, { type: rec.mimeType || 'audio/webm' });
+        if (!blob.size) { oops('Nothing was recorded. Try again?'); return; }
+        if (blob.size > MAX_MB * 1048576) { oops(`That recording is too long to send (over ${MAX_MB} MB). Try a shorter one?`); return; }
+        // 👂 hear it back first. It plays only when they press play.
+        const preview = el('audio', { controls: '', src: URL.createObjectURL(blob), 'aria-label': 'your new recording' });
+        const keep = el('button', { class: 'send', type: 'button', text: 'Send this recording' });
+        const redo = el('button', { class: 'alt', type: 'button', text: 'Throw it away' });
+        const box = el('div', { class: 'listen' }, el('p', { class: 'note', text: 'Listen back if you want. Nothing is sent until you press Send.' }),
+                       preview, el('div', { class: 'row' }, keep, redo));
+        listen.replaceChildren(box);
+        status.className = 'note'; status.textContent = 'Recording stopped. It is waiting just below.';
+        redo.addEventListener('click', () => { URL.revokeObjectURL(preview.src); box.remove(); status.textContent = 'Recording thrown away.'; btn.focus(); });
+        keep.addEventListener('click', async () => {
+          keep.disabled = true; keep.textContent = 'Sending…';
+          try {
+            const res = await upload(date, q, 'voice', blob);
+            URL.revokeObjectURL(preview.src); box.remove(); media.append(mediaView({ what: 'voice', url: res.url }));
+            markDone(`Recording sent! ${PARENT} will listen. 💜`);
+          } catch (e) { keep.disabled = false; keep.textContent = 'Send this recording'; oops(String(e.message || "That didn't send. Try again?")); }
+        });
+      };
+      rec.start();
+      btn.className = 'rec'; btn.textContent = '⏹ Stop recording'; btn.setAttribute('aria-pressed', 'true');
+      status.className = 'note'; status.textContent = 'Recording now. Press Stop when you are done. No rush.';
+    } catch (e) { stream.getTracks().forEach((t) => t.stop()); oops('Recording didn’t start. Typing works too!'); }
+  });
+  wrap.append(btn);
+  return wrap;
+}
+
+// 📷 shrink big phone photos before sending (faster, and every browser can show a JPEG)
+async function shrink(file) {
+  try {
+    const bmp = await createImageBitmap(file);
+    const scale = Math.min(1, 2400 / Math.max(bmp.width, bmp.height));
+    const c = document.createElement('canvas');
+    c.width = Math.round(bmp.width * scale); c.height = Math.round(bmp.height * scale);
+    c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+    return await new Promise((ok) => c.toBlob((b) => ok(b || file), 'image/jpeg', 0.88));
+  } catch (e) { return file; }
+}
+
+// 📷📎 a photo of the work, or a PDF
+function fileButton(date, q, media, markDone, oops, status) {
+  const input = el('input', { type: 'file', accept: 'image/*,application/pdf', 'aria-label': 'Add a photo or a PDF' });
+  const lab = el('label', { class: 'filebtn alt' }, el('span', { 'aria-hidden': 'true', text: '📷 Add a photo or PDF' }), input);
+  input.addEventListener('change', async () => {
+    const file = input.files && input.files[0];
+    if (!file) return;
+    const isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name);
+    status.className = 'note'; status.textContent = 'Sending…';
+    try {
+      const blob = isPdf ? file : await shrink(file);
+      if (blob.size > MAX_MB * 1048576) throw new Error(`That file is too big (over ${MAX_MB} MB).`);
+      const res = await upload(date, q, isPdf ? 'file' : 'photo', blob);
+      media.append(mediaView({ what: res.what, url: res.url }));
+      markDone(`Sent! ${PARENT} will see it. 💜 (You can add more.)`);
+    } catch (e) { oops(String(e.message || "That didn't send. Try again?")); }
+    input.value = '';
+  });
+  return lab;
+}
+
+load();
+</script>
+</body>
+</html>

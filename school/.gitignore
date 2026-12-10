@@ -1,0 +1,24 @@
+# 🔒 A family's real school never goes into git. Only the empty kit does.
+
+# the private links and the children's names
+school.env
+*.env
+!school.env.example
+
+# the database, the uploads, the nightly copies
+data/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# day files name the children and what they are learning
+days/
+
+# exports a parent downloaded into this folder
+school-*.zip
+school-*.md
+school-year-*.zip
+
+__pycache__/
+*.pyc

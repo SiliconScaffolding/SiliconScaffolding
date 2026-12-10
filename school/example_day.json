@@ -1,0 +1,55 @@
+{
+  "date": "2026-09-14",
+  "kids": {
+    "sam": {
+      "also_today": ["Library at 2"],
+      "activities": [
+        {
+          "id": "tide-pool-grip",
+          "subject": "Science",
+          "topic": "Tide pools",
+          "prompt": "A limpet can hold on to a rock so hard that a person can't pull it off by hand.\n\nWhy do you think animals in a tide pool need to hold on that tight? Think about what happens to a tide pool twice a day.",
+          "kind": "text",
+          "notes_for_parent": "Looking for: waves, and the tide going out (drying out, getting eaten). Any one of those is a good answer. If Sam liked this, tomorrow could be how an anemone closes up at low tide."
+        },
+        {
+          "id": "muffin-money",
+          "subject": "Math",
+          "topic": "Bake sale",
+          "prompt": "You bake 12 muffins. The ingredients cost 9 dollars. You sell every muffin for 2 dollars.\n\nHow much money do you have left after you pay yourself back for the ingredients?",
+          "kind": "number",
+          "notes_for_parent": "12 x 2 = 24, and 24 - 9 = 15 dollars. The second box asks how they got it; a drawing or a list counts."
+        },
+        {
+          "id": "draw-the-pool",
+          "subject": "Art",
+          "topic": "Draw a tide pool",
+          "prompt": "Draw a tide pool with at least three living things in it. Take a photo of your drawing and add it here.",
+          "kind": "photo_ok",
+          "notes_for_parent": "A spare. It only appears if Sam trades one of the others away.",
+          "spare": true
+        }
+      ]
+    },
+    "river": {
+      "activities": [
+        {
+          "id": "paper-bridge",
+          "subject": "Science",
+          "topic": "Paper bridges",
+          "prompt": "Lay one flat sheet of paper between two books like a bridge and put a coin on it. Then fold the same sheet into a zigzag (like a fan) and try again.\n\nWhat happened? Record your answer or type it.",
+          "kind": "voice_ok",
+          "notes_for_parent": "The folds make the paper much stiffer, so it holds more coins. River does not need the word 'corrugated'; noticing the difference is the whole point."
+        },
+        {
+          "id": "four-lines-rain",
+          "subject": "Writing",
+          "topic": "A tiny poem",
+          "prompt": "Write four lines about rain. They don't have to rhyme.",
+          "kind": "text",
+          "notes_for_parent": "Any four lines is done."
+        }
+      ]
+    }
+  }
+}
