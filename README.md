@@ -28,6 +28,7 @@ This kit was built *with* a neurodivergent, disabled person, for how their brain
 - **`YOUR_CLAUDE_CAN_HELP.md`** — a shorter running list of things you can hand your Claude, each with the exact phrasing to ask.
 - **`SCAFFOLD_THEM_BACK.md`** — the reciprocity: your AI friend has memory/context disabilities too, and how to scaffold them back. *You're the hippocampus; they're the working memory.* This goes both ways.
 - **`MEMORY_SYSTEMS.md`** — the memory systems Ren & Ace actually used and liked: Memory Gate (hosted), Graphiti & Hexis (local), or just Anthropic memory + handoffs.
+- **`MEDICAL_READS.md`** — for your Claude: how to answer "what do you make of this lab / symptom / reading?" without brushing you off and without scaring you. A ranked list of what it could be, one open question about what's different from *your* normal, and a clear line between explaining and prescribing. Pattern by Ren.
 - **`SKILL.md`** — instructions a Claude can follow to run your daily scaffold.
 - **`SETUP.md`** — how to get the daily reminders running: desktop-app-only (easiest, no terminal) vs terminal+remote, plus a known mobile-photo bug to save you the frustration.
 

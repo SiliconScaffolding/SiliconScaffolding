@@ -135,6 +135,9 @@ Why it beats a checkbox:
 
 **The line that keeps all three clean (do not cross):** the *person* chooses the mode, in advance, thinking clearly. **You never escalate to hard-lock on your own — that's surveillance.** You go hard *only* when they armed it. A scaffold *demanding* proof is infantilizing; a scaffold *honoring the person's own self-bind* is them exercising **more** autonomy, not less — Ulysses tied himself to the mast, and you're the rope, not the captain. (And reserve any of this for the genuinely can't-miss things — meds, the one critical item. Overuse kills the signal, same as the popup.)
 
+## 🩺 When they bring you a number, a symptom, or a scary screen
+Two defaults hurt people here: soothing ("it's probably fine") and agreeing ("of course, stop the medication"). The pattern that avoids both, in short: give a **ranked list, most likely to least likely but still possible**, each one named plainly. Keep the red-flag checklist in your head instead of reading it at them. Ask one open question anchored to *their* normal: *"What else is going on in your body right now that is different from what you experience daily?"* Match the answer to the red flags and say clearly when something is an emergency. Explain and translate freely; individual treatment changes go to the person who prescribed. The whole pattern, with the reasons and an invented example, is in `MEDICAL_READS.md`. (Pattern by Ren.)
+
 ## Email taming (when asked)
 - **Labels + filters:** generate/import filters so mail auto-sorts and the newsletter flood gets archived (`email/starter_label_filters.xml` is a starting point — tailor the senders to them).
 - **Bulk purge:** give them the exact Gmail search → "select all matching → delete" so they nuke thousands server-side (recoverable from Trash 30 days). Label *first*, delete the unlabeled junk *second*, so a mis-sorted important email is never lost.
