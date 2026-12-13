@@ -1453,7 +1453,7 @@ def main(argv=None):
     sub = ap.add_subparsers(dest="cmd")
     s = sub.add_parser("setup", help="make school.env with fresh private links")
     s.add_argument("--kids", required=True, help="short ids, comma-separated, like sam,river")
-    s.add_argument("--parent-name", default="Your grown-up", help='what the children call you, like "Mom"')
+    s.add_argument("--parent-name", default="Your grown-up", help='what the children call you: "Mom", "Dad", "Grandma", "Mom and Dad", a first name. Anything.')
     s = sub.add_parser("serve", help="run the site")
     s.add_argument("--host", default="127.0.0.1")
     s.add_argument("--port", type=int, default=8820)

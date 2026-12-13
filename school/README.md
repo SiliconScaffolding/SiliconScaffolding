@@ -33,7 +33,7 @@ There are no timers, streaks, scores, points or red marks anywhere. Nothing on t
 
 You (or your Claude; this is a good thing to hand them) do this once. It needs **Python 3.9 or newer** from python.org and nothing else. Nothing to install.
 
-1. **Open a terminal in this folder** and make your family's private links (use your own short ids and what the kids call you):
+1. **Open a terminal in this folder** and make your family's private links (use your own short ids, and whatever the kids call you: Mom, Dad, Grandma, "Mom and Dad", a first name. Leave it off and the pages say "Your grown-up"):
    ```
    python school.py setup --kids sam,river --parent-name Mom
    ```
