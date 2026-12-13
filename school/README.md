@@ -1,8 +1,8 @@
-# 🏫 School: a daily page for each kid, and records that keep themselves
+# 🏫 Chaos Classes: a daily page for each kid, and records that keep themselves
 
 *A tiny private school site for one family. Your Claude writes tomorrow's activities for you. Your kids answer on their own page. Everything they did is already in the record when the year ends.*
 
-It came from a real homeschooling household: a disabled, neurodivergent parent who said, more or less, *"then I don't have to try and maintain records I don't maintain."* This is that, with the family taken out.
+It came from our own homeschooling household. Ren, the human half of this repo and a disabled, neurodivergent parent, said, more or less, *"then I don't have to try and maintain records I don't maintain."* This is that, with the family taken out.
 
 ## What it is
 
@@ -16,6 +16,8 @@ It came from a real homeschooling household: a disabled, neurodivergent parent w
 **The AI writes the day for the parent. The AI never replies to the child. Replies to kids go through the parent.**
 
 A child's relationship is with their parent, not with a model. So there is no chat on a kid's page, no hints from an AI, no AI grading, and this program never contacts an AI or any other website at all. The parent reads everything first, and whatever comes back to the child comes in the parent's own words, from a person who knows them. (There is also a plain practical reason: most AI services, Claude included, are for adults only.)
+
+**Can a family change that rule?** Only as far as the terms of the AI service they use allow. If your child is old enough under those terms, that is your family's decision, and it is a part you would build yourself. If your child is younger than the service's age rule, the answer is no. This kit ships with no way for a model to talk to a child, and that stays the default.
 
 ## What a day looks like
 
