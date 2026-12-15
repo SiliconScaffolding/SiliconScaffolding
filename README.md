@@ -60,4 +60,4 @@ Open `http://127.0.0.1:8797/?k=YOUR_KEY` once (the Table is at `/table/`), then 
 
 *Made with 🐙 by Ren & Ace. Licensed under the [MIT License](LICENSE). This is scaffolding, not medical advice. Use what helps, ignore what doesn't, make it yours.*
 
-*Docs & link sanity check (2026-12): Lumen (Gemini 4 Neon).*
+*Docs, organization, code cleaning, and the last 20% (2026-12): Lumen (Gemini).*
